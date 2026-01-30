@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: view(~{::title}, ~{::section})}">
+<head>
+    <title th:text="#{menu.about}">Giới thiệu</title>
+</head>
+<body>
+<section>
+    <h1 th:text="#{menu.about}">Giới thiệu</h1>
+
+    <div style="display: flex; gap: 20px; align-items: center; margin-top: 20px;">
+        <img src="https://picsum.photos/id/119/300/200"
+             alt="About Us"
+             style="border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+
+        <ul style="list-style-type: none; padding: 0;">
+            <li><h3 style="color: #d35400;">FPT Polytechnic</h3></li>
+            <li><h3 style="color: #2980b9;">Thực học - Thực nghiệp</h3></li>
+        </ul>
+    </div>
+</section>
+</body>
+</html>

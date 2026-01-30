@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Quản lý Loại hàng</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(120deg, #a1c4fd 0%, #c2e9fb 100%); /* Nền Gradient xanh mát */
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding-bottom: 50px;
+        }
+        .main-header {
+            color: #2c3e50;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.5);
+            margin-bottom: 30px;
+            margin-top: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1); /* Đổ bóng sâu */
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .glass-card:hover {
+            transform: translateY(-5px); /* Hiệu ứng nổi lên khi di chuột */
+        }
+        .card-header-custom {
+            background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            font-weight: bold;
+            border-bottom: none;
+            padding: 15px 20px;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow mb-4">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="/"><i class="fas fa-cubes me-2"></i>J5SHOP ADMIN</a>
+        <div class="navbar-nav">
+            <a class="nav-link active" href="/category/index">Loại hàng</a>
+            <a class="nav-link" href="/product/index">Sản phẩm</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container">
+    <h2 class="text-center main-header">
+        <i class="fas fa-tasks me-2"></i>Quản Lý Loại Hàng
+    </h2>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card glass-card h-100">
+                <div class="card-header card-header-custom">
+                    <i class="fas fa-edit me-2"></i>Thông tin chi tiết
+                </div>
+                <div class="card-body p-4">
+                    <div th:replace="~{category/form :: form}"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8">
+            <div class="card glass-card h-100">
+                <div class="card-header card-header-custom bg-success text-white"
+                     style="background: linear-gradient(to right, #43e97b 0%, #38f9d7 100%);">
+                    <i class="fas fa-list me-2"></i>Danh sách danh mục
+                </div>
+                <div class="card-body p-0">
+                    <div th:replace="~{category/table :: table}"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

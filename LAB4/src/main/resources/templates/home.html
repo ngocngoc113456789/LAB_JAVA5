@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: view(~{::title}, ~{::section})}">
+<head>
+    <title th:text="#{menu.home}">Trang chủ</title>
+</head>
+<body>
+<section style="text-align: center;">
+    <h2 th:text="#{menu.home}" style="color: #007bff; margin-bottom: 20px;">Trang chủ</h2>
+
+    <div style="margin: 30px 0; position: relative;">
+        <img src="https://picsum.photos/id/180/800/400"
+             alt="Banner"
+             style="width: 100%; border-radius: 10px; box-shadow: 0 10px 20px rgba(0,0,0,0.15);">
+    </div>
+
+    <p style="font-size: 1.2em; color: #555;">
+        Chào mừng bạn đến với hệ thống <b style="color: #007bff;">Online Shopping</b>!
+    </p>
+    <p style="color: #888;">Nơi trải nghiệm mua sắm đẳng cấp và tiện lợi.</p>
+</section>
+</body>
+</html>

@@ -1,0 +1,43 @@
+<div th:fragment="form">
+    <form action="/category/index" th:object="${item}" method="post">
+
+        <div class="form-floating mb-3">
+            <input type="text" class="form-control" id="categoryId" th:field="*{id}" placeholder="Mã loại">
+            <label for="categoryId"><i class="fas fa-key me-1 text-secondary"></i>Category ID</label>
+            <div class="form-text">Mã định danh duy nhất cho loại hàng.</div>
+        </div>
+
+        <div class="form-floating mb-4">
+            <input type="text" class="form-control" id="categoryName" th:field="*{name}" placeholder="Tên loại">
+            <label for="categoryName"><i class="fas fa-tag me-1 text-secondary"></i>Category Name</label>
+        </div>
+
+        <div class="d-grid gap-2">
+            <button formaction="/category/create" class="btn btn-primary btn-lg shadow-sm">
+                <i class="fas fa-plus-circle me-2"></i>Thêm mới
+            </button>
+
+            <div class="row g-2">
+                <div class="col-6">
+                    <button formaction="/category/update" class="btn btn-warning w-100 text-white shadow-sm">
+                        <i class="fas fa-save me-2"></i>Cập nhật
+                    </button>
+                </div>
+                <div class="col-6">
+                    <a th:if="${item.id != null}" th:href="@{|/category/delete/${item.id}|}"
+                       class="btn btn-danger w-100 shadow-sm"
+                       onclick="return confirm('Bạn có chắc chắn muốn xóa không?');">
+                        <i class="fas fa-trash-alt me-2"></i>Xóa
+                    </a>
+                    <a th:unless="${item.id != null}" class="btn btn-secondary w-100 disabled">
+                        <i class="fas fa-trash-alt me-2"></i>Xóa
+                    </a>
+                </div>
+            </div>
+
+            <a href="/category/index" class="btn btn-light border shadow-sm mt-2">
+                <i class="fas fa-sync-alt me-2"></i>Làm mới
+            </a>
+        </div>
+    </form>
+</div>

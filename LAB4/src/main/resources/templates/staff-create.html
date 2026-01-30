@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout :: view(~{::title}, ~{::section})}">
+<head><title>Quản lý Nhân viên</title></head>
+<body>
+<section>
+    <h2 style="text-align: center; color: #2c3e50; margin-bottom: 30px;">
+        <span th:text="#{menu.staff}">Thông tin Nhân viên</span>
+    </h2>
+
+    <div th:if="${message != null && !message.contains('lỗi')}" class="success-msg" th:text="${message}"></div>
+    <div th:if="${message != null && message.contains('lỗi')}" class="error-alert" th:text="${message}"></div>
+
+    <form th:object="${staff}" action="/staff/create/save" method="post" enctype="multipart/form-data">
+
+        <div class="form-group">
+            <label>Email:</label>
+            <input type="text" th:field="*{id}" placeholder="Nhập địa chỉ email...">
+            <i th:errors="*{id}" class="error-msg"></i>
+        </div>
+
+        <div class="form-group">
+            <label>Họ và tên:</label>
+            <input type="text" th:field="*{fullname}" placeholder="Nhập họ tên đầy đủ...">
+            <i th:errors="*{fullname}" class="error-msg"></i>
+        </div>
+
+        <div class="form-group">
+            <label>Giới tính:</label>
+            <div class="radio-group">
+                <label><input type="radio" th:field="*{gender}" value="true"> Nam</label>
+                <label><input type="radio" th:field="*{gender}" value="false"> Nữ</label>
+            </div>
+            <i th:errors="*{gender}" class="error-msg"></i>
+        </div>
+
+        <div class="form-group">
+            <label>Ngày sinh:</label>
+            <input type="text" name="birthday"
+                   th:value="${#dates.format(staff.birthday, 'MM/dd/yyyy')}"
+                   placeholder="MM/dd/yyyy">
+            <i th:errors="*{birthday}" class="error-msg"></i>
+        </div>
+
+        <div class="form-group">
+            <label>Hình ảnh:</label>
+            <div style="display: flex; gap: 10px; align-items: center;">
+                <input th:field="*{photo}" type="hidden">
+                <input name="photo_file" type="file" style="border: none; padding-left: 0;">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label>Cấp bậc:</label>
+            <select th:field="*{level}">
+                <option value="0">Úy</option>
+                <option value="1">Tá</option>
+                <option value="2">Tướng</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Lương (Salary):</label>
+            <input type="text" th:field="*{salary}" placeholder="Nhập mức lương...">
+            <i th:errors="*{salary}" class="error-msg"></i>
+        </div>
+
+        <hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;">
+
+        <button type="submit">Lưu Dữ Liệu</button>
+    </form>
+</section>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<div th:fragment="table">
+    <div class="table-responsive">
+        <table class="table table-hover table-striped mb-0 align-middle">
+            <thead class="table-light">
+            <tr>
+                <th class="py-3 ps-4">ID</th>
+                <th class="py-3">Tên Loại Hàng</th>
+                <th class="py-3 text-center">Hành động</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="item : ${items}">
+                <td class="ps-4 fw-bold text-primary" th:text="${item.id}"></td>
+                <td class="fw-semibold" th:text="${item.name}"></td>
+                <td class="text-center">
+                    <a th:href="@{|/category/edit/${item.id}|}"
+                       class="btn btn-outline-primary btn-sm rounded-pill px-3">
+                        <i class="fas fa-pen me-1"></i> Edit
+                    </a>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(items)}">
+                <td colspan="3" class="text-center py-5 text-muted">
+                    <i class="fas fa-inbox fa-3x mb-3"></i><br>
+                    Chưa có dữ liệu nào
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>

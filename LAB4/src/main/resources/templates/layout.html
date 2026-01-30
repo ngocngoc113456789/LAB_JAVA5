@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="view(title, content)">
+<head>
+    <meta charset="UTF-8">
+    <title th:replace="${title}">Layout Title</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 1. CẤU TRÚC CHUNG */
+        body {
+            font-family: 'Roboto', 'Segoe UI', sans-serif;
+            background-color: #f0f2f5; /* Nền xám xanh hiện đại */
+            margin: 0;
+            color: #333;
+        }
+
+        /* 2. HEADER & NAVBAR */
+        header {
+            background: linear-gradient(135deg, #007bff, #0056b3); /* Màu gradient xanh chuyên nghiệp */
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 { margin: 0; font-weight: 700; letter-spacing: 1px; }
+
+        nav {
+            background-color: #ffffff;
+            padding: 15px 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #e7f1ff;
+            color: #007bff;
+        }
+
+        .lang-bar a {
+            font-size: 0.9em;
+            margin-left: 5px;
+            border: 1px solid #ddd;
+        }
+        .lang-bar a:hover {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        /* 3. KHUNG NỘI DUNG (CARD) */
+        article {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            min-height: 400px;
+        }
+
+        /* 4. FORM STYLING (Làm đẹp cho trang Staff) */
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: #444; }
+        input[type="text"], select, input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box; /* Quan trọng để không bị vỡ khung */
+            font-size: 14px;
+        }
+        input:focus, select:focus {
+            border-color: #007bff;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        /* Radio button style */
+        .radio-group label { display: inline-block; margin-right: 20px; font-weight: normal; cursor: pointer;}
+        .radio-group input { margin-right: 5px; }
+
+        /* Nút bấm */
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover { background-color: #0056b3; }
+
+        /* Thông báo lỗi */
+        .error-msg { color: #dc3545; font-size: 0.85em; margin-top: 5px; display: block; }
+        .success-msg { color: #28a745; font-weight: bold; text-align: center; margin-bottom: 20px; }
+        .error-alert { color: #dc3545; font-weight: bold; text-align: center; margin-bottom: 20px; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+            font-size: 0.9em;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+<header>
+    <h1 th:text="#{header.name}">Online Shopping</h1>
+</header>
+
+<nav>
+    <div class="menu-links">
+        <a href="/home/index" th:text="#{menu.home}">Trang chủ</a>
+        <a href="/home/about" th:text="#{menu.about}">Giới thiệu</a>
+        <a href="/staff/create/form">Quản lý Staff</a>
+    </div>
+    <div class="lang-bar">
+        <a href="?lang=vi">VN 🇻🇳</a>
+        <a href="?lang=en">EN 🇺🇸</a>
+    </div>
+</nav>
+
+<article th:replace="${content}">
+</article>
+
+<footer>
+    <th:block th:utext="#{footer.copy}">&copy; 2024 FPT Polytechnic</th:block>
+</footer>
+</body>
+</html>

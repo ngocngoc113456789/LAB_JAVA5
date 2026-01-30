@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Tìm kiếm theo giá</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="card-title mb-0"><i class="bi bi-search"></i> SEARCH BY PRICE</h5>
+                </div>
+                <div class="card-body">
+                    <form action="/product/search" method="post" class="row g-3">
+                        <div class="col-md-5">
+                            <label class="form-label">Giá thấp nhất</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" step="0.01" class="form-control" name="min" th:value="${param.min}" placeholder="0.0">
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <label class="form-label">Giá cao nhất</label>
+                            <div class="input-group">
+                                <span class="input-group-text">$</span>
+                                <input type="number" step="0.01" class="form-control" name="max" th:value="${param.max}" placeholder="1000.0">
+                            </div>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <button class="btn btn-primary w-100"><i class="bi bi-search"></i> Tìm</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow-sm">
+                <div class="card-body p-0">
+                    <table class="table table-hover table-striped mb-0">
+                        <thead class="table-dark">
+                        <tr>
+                            <th>Id</th>
+                            <th>Tên sản phẩm</th>
+                            <th>Giá</th>
+                            <th>Ngày nhập</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <th:block th:each="item : ${items}">
+                            <tr>
+                                <td th:text="${item.id}" class="fw-bold text-secondary"></td>
+                                <td th:text="${item.name}" class="text-primary fw-semibold"></td>
+                                <td th:text="${#numbers.formatCurrency(item.price)}"></td>
+                                <td th:text="${#dates.format(item.createDate, 'dd-MM-yyyy')}"></td>
+                            </tr>
+                        </th:block>
+                        <tr th:if="${items == null or items.empty}">
+                            <td colspan="4" class="text-center text-muted py-4">
+                                <em>Không tìm thấy sản phẩm nào phù hợp</em>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
